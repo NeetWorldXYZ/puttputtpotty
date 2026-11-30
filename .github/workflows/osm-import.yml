@@ -1,7 +1,8 @@
 name: Import OpenStreetMap bathrooms
 
 # Loads bathrooms (and venues with one) for whole US states into the database,
-# so map search never depends on public Overpass mirrors. Weekly, or on demand.
+# so map search never depends on public Overpass mirrors. Manual runs only.
+# Automatic imports paused at owner request to stop recurring database costs.
 on:
   workflow_dispatch:
     inputs:
@@ -9,8 +10,6 @@ on:
         description: 'Geofabrik region names, comma separated (e.g. michigan,ohio), or "usa" for every state'
         default: 'usa'
         required: true
-  schedule:
-    - cron: '0 9 * * 1' # Mondays 09:00 UTC
 
 jobs:
   plan:
