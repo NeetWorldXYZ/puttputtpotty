@@ -3,8 +3,8 @@ name: Pre-build courses
 # Generates the three holes of every imported bathroom in a region that has
 # no course yet, busiest neighbourhoods first, across parallel shards. Rows
 # that already exist are never touched, so re-running is always safe.
-# Sundays it tops up Michigan after Monday's import brings in new places;
-# run it by hand with more regions to grow coverage (about 3 KB per course).
+# Automatic pre-building paused at owner request to stop recurring database costs.
+# Manual runs remain available when explicitly needed.
 on:
   workflow_dispatch:
     inputs:
@@ -20,8 +20,6 @@ on:
         description: 'Time budget per job'
         default: '330'
         required: true
-  schedule:
-    - cron: '0 9 * * 0' # Sundays 09:00 UTC
 
 jobs:
   plan:
