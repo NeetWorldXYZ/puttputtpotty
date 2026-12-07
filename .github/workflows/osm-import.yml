@@ -9,8 +9,9 @@ on:
         description: 'Geofabrik region names, comma separated (e.g. michigan,ohio), or "usa" for every state'
         default: 'usa'
         required: true
-  schedule:
-    - cron: '0 9 * * 1' # Mondays 09:00 UTC
+  # Weekly schedule removed 2026-12-07 — the whole-USA re-import was running every
+  # Monday and rewriting all ~834k rows. Run it by hand from the Actions tab when
+  # coverage actually needs refreshing.
 
 jobs:
   plan:
