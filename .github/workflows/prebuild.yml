@@ -20,8 +20,8 @@ on:
         description: 'Time budget per job'
         default: '330'
         required: true
-  schedule:
-    - cron: '0 9 * * 0' # Sundays 09:00 UTC
+  # Weekly schedule removed 2026-12-07 — ran 4 shards at up to 330 minutes each
+  # every Sunday. Run it by hand from the Actions tab when coverage needs growing.
 
 jobs:
   plan:
